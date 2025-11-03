@@ -82,15 +82,15 @@ void lerp(int start, int end, int steps)
     if (dy < 0)
         dy = -dy;
 
-    M = dy / dx;
-    R = dy % dx;
-    D = 2 * R - dx;
-
     y = start;
     if (start < end)
         yi = 1;
     else
         yi = -1;
+
+    M = (dy / dx) * yi;
+    R = dy % dx;
+    D = 2 * R - dx;
 
     for (x = 0; x < steps; x++)
     {
